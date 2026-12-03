@@ -15,8 +15,9 @@
  *  - tempos : les tempos du métronome donnés en cours (boutons qui le lancent
  *    sur place) ; rythme : { style: 'rock', tempos } pour la boîte à rythmes.
  * Pour la semaine suivante, on modifie ce fichier. Version actuelle : le mail
- * de suivi de Françoise après le cours (pouce buté, Ve position, riffs en La
- * n° 1 à 3, 0 4 0 4, 1 4 1 4).
+ * de suivi de Françoise après le cours du 1er décembre (pouce buté, Ve position,
+ * riffs en La n° 1 à 3, 0 4 0 4, 1 4 1 4, 0 2 0 2, et les notes en Ve position),
+ * prochain cours le mardi 15 décembre.
  */
 (function (global) {
   'use strict';
@@ -38,7 +39,7 @@
     },
     {
       titre: 'Main gauche',
-      intro: 'Pars toujours de la pince. Ton pouce gauche se place derrière la 6e case et derrière le 2e doigt, au milieu du manche, sans serrer et sans se plier.',
+      intro: 'Pars toujours de la pince. Ton pouce gauche se place derrière la 6e case et derrière le 2e doigt, au milieu du manche, sans serrer et sans se plier. Joue au bout de l’os avec tes doigts de main gauche !',
       exercices: [
         { id: 'pince', titre: 'Partir de la pince', etat: 'continuer',
           consignes: ['Pars toujours de la pince.',
@@ -55,7 +56,8 @@
           consignes: ['La main gauche d’abord, seule.',
                       'Un doigt chasse l’autre : ne lâche pas un doigt tant que le suivant n’est pas posé. Les doigts « marchent ».',
                       'Pars toujours du 3e doigt, et écarte le 1er.',
-                      'Tire la main vers la droite, comme vu en cours.'] },
+                      'Tire la main vers la droite, comme vu en cours.',
+                      'Ton pouce gauche se place derrière la 6e case, au milieu du manche, sans serrer.'] },
         { id: 'riff-la-1', titre: 'Riff en La n° 1', etat: 'continuer', morceau: 'ent-riff-la-1', tempos: [55], rythme: { style: 'rock', tempos: [55] },
           variantes: ['sans métronome ni boîte à rythme', 'avec métronome ou boîte à rythme : rock groove à 55'],
           consignes: ['Pars 4 fois de la 6e corde (schéma de 4 notes), 2 fois de la 5e, 2 fois de la 6e.',
@@ -64,23 +66,31 @@
                       'Tire la main gauche davantage vers la droite.',
                       'Si le chemin entier accroche : reprends d’abord la première étape, celle d’il y a 15 jours (4 fois depuis la 6e corde).',
                       'Voir l’audio déjà envoyé par Françoise.'] },
-        { id: 'v-0404', titre: 'Ve position : 0 4 0 4, pouce buté', etat: 'nouveau', morceau: 'ent-v-0404',
+        { id: 'v-0404', titre: 'Ve position : 0 4 0 4, pouce buté', etat: 'continuer', morceau: 'ent-v-0404',
           consignes: ['Le 4e doigt joue à la VIIIe case, sur chaque corde.',
                       'Bien fléchir le 4e doigt avant de le poser sur la corde.'] },
-        { id: 'v-1414', titre: 'Ve position : 1 4 1 4, pouce buté', etat: 'nouveau', morceau: 'ent-v-1414',
+        { id: 'v-1414', titre: 'Ve position : 1 4 1 4, pouce buté', etat: 'continuer', morceau: 'ent-v-1414',
           consignes: ['1er doigt à la Ve case, 4e doigt à la VIIIe, sur chaque corde.',
                       'Bien aider ton 4e doigt.',
                       'Ne lâche pas le 1er doigt tant que le 4e n’est pas posé.'] },
-        { id: 'v-0202', titre: 'Ve position : 0 2 0 2, pouce buté', etat: 'nouveau', morceau: 'ent-v-0202',
+        { id: 'v-0202', titre: 'Ve position : 0 2 0 2, pouce buté', etat: 'continuer', morceau: 'ent-v-0202',
           consignes: ['Corde à vide, puis le 2e doigt à la VIe case, sur chaque corde.',
                       'Bien placer le pouce gauche derrière ton 2e doigt !'] },
         { id: 'riff-la-2', titre: 'Riff en La n° 2 (avec 1 et 4)', etat: 'continuer', morceau: 'ent-riff-la-2', tempos: [60],
           consignes: ['À continuer : le même chemin que le riff n° 1, avec le 4e doigt (case VIII) au lieu du 3e, et le pouce buté.',
                       'Départ en Ve position. Voir l’audio déjà envoyé par Françoise.'] },
-        { id: 'riff-la-3', titre: 'Riff en La n° 3', etat: 'nouveau',
+        { id: 'riff-la-3', titre: 'Riff en La n° 3', etat: 'continuer',
           consignes: ['Pars de la basse et inverse les 3 notes du riff n° 1.',
                       'Ne lâche pas un doigt tant que le suivant n’est pas posé !',
-                      'Voir l’audio envoyé par Françoise avec le mail (la tablature arrive dans l’app dès qu’il y est relevé).'] }
+                      'Voir l’audio envoyé par Françoise avec le mail (la tablature arrive dans l’app dès qu’il y est relevé).'] },
+        { id: 'notes-v', titre: 'Les notes en Ve position', etat: 'nouveau', morceau: 'ent-notes-v',
+          variantes: ['4 fois chaque note', '3 fois chaque note', '2 fois chaque note', '1 fois chaque note'],
+          consignes: ['Joue Do Ré Mi Fa Sol Fa Mi Ré Do : 4 fois chaque note, puis 3 fois, 2 fois, 1 fois.',
+                      'Apprends la position de chaque note par cœur (voir le schéma du manche envoyé par Françoise).',
+                      'Do : 6e corde, case VIII (4e doigt). Ré : 5e corde, case V (1er doigt). Mi : 5e corde, case VII (3e doigt). Fa : 5e corde, case VIII (4e doigt). Sol : 4e corde, case V (1er doigt). Ce sont les notes des riffs en La (vérifie avec le schéma).',
+                      'Joue au bout de l’os avec tes doigts de main gauche !'],
+          quiz: [['Do', '6e corde, case VIII (4e doigt)'], ['Ré', '5e corde, case V (1er doigt)'], ['Mi', '5e corde, case VII (3e doigt)'],
+                 ['Fa', '5e corde, case VIII (4e doigt)'], ['Sol', '4e corde, case V (1er doigt)']] }
       ]
     },
     {

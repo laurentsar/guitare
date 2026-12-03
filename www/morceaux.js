@@ -1037,6 +1037,37 @@
     notes: cinquiemePosition([0, 2, 0, 2])
   });
 
+  /* Les notes en Ve position (mail du 1er décembre) : Do Ré Mi Fa Sol Fa Mi
+   * Ré Do, 4 fois chaque note, puis 3, 2, 1 fois. Les cases sont celles des
+   * riffs en La (Do 6e corde case VIII, Ré et Fa sur la 5e, Sol 4e corde
+   * case V). Chaque passage commence sur une mesure : la dernière note dure
+   * jusqu'à la barre. */
+  var NOTES_V = [[6, 8, 4], [5, 5, 1], [5, 7, 3], [5, 8, 4], [4, 5, 1]];
+  function notesCinquiemePosition() {
+    var n = [], t = 0, ordre = [0, 1, 2, 3, 4, 3, 2, 1, 0];
+    [4, 3, 2, 1].forEach(function (fois) {
+      ordre.forEach(function (k) {
+        var x = NOTES_V[k];
+        for (var r = 0; r < fois; r++) {
+          n.push({ corde: x[0], frette: x[1], temps: t, duree: 1, main: 'p', doigt: x[2], midi: Theorie.midiDeCase(x[0], x[1]) });
+          t += 1;
+        }
+      });
+      var fin = Math.ceil(t / 4) * 4;
+      n[n.length - 1].duree += fin - t;
+      t = fin;
+    });
+    return n;
+  }
+  ajoute({
+    id: 'ent-notes-v', titre: 'Les notes en Ve position', sous_titre: 'Entraînement · Do Ré Mi Fa Sol · pouce buté',
+    niveau: 2, tempo: 50, signature: [4, 4], categorie: 'entrainement', position: 5,
+    sections: [{ titre: '4 fois chaque note', de: 1, a: 9 }, { titre: '3 fois chaque note', de: 10, a: 16 },
+               { titre: '2 fois chaque note', de: 17, a: 21 }, { titre: '1 fois chaque note', de: 22, a: 24 }],
+    description: 'Do Ré Mi Fa Sol Fa Mi Ré Do en Ve position : 4 fois chaque note, puis 3 fois, 2 fois, 1 fois. Do : 6e corde case VIII (4e doigt) ; Ré : 5e corde case V (1er) ; Mi : case VII (3e) ; Fa : case VIII (4e) ; Sol : 4e corde case V (1er). Apprends la position de chaque note par cœur, et joue au bout de l’os. (Écrit d’après le mail : compare avec le schéma du manche de Françoise.)',
+    notes: notesCinquiemePosition()
+  });
+
   /* Riffs en La du cours, en Ve position, au pouce buté. Schéma de 4 notes
    * à partir d'une corde : case V, case V, case VII (3e doigt, riff n° 1) ou
    * VIII (4e doigt, riff n° 2), puis case V sur la corde au-dessus. 4 fois

@@ -370,12 +370,17 @@ console.log('\n— Entraînement (tablatures du cours) —');
   verifie('idées de l’app : à part, marquées, hors du travail du jour', Entrainement.idees().length === 3 && Entrainement.idees().every((e) => e.etat === 'idee' && Entrainement.tous().indexOf(e) === -1) &&
           Entrainement.tous().every((e) => e.etat !== 'idee'));
   const rf3 = Entrainement.tous().find((e) => e.id === 'riff-la-3'), rf2 = Entrainement.tous().find((e) => e.id === 'riff-la-2');
-  verifie('dernier mail : riff n° 3 NOUVEAU (consignes de Françoise, tablature en attente de l’audio), riff n° 2 à continuer', rf3 && rf3.etat === 'nouveau' && /inverse les 3 notes du riff n° 1/.test(rf3.consignes.join(' ')) && !rf3.morceau && rf2.etat === 'continuer' &&
+  verifie('riff n° 3 à continuer (consignes de Françoise, tablature en attente de l’audio), riff n° 2 à continuer', rf3 && rf3.etat === 'continuer' && /inverse les 3 notes du riff n° 1/.test(rf3.consignes.join(' ')) && !rf3.morceau && rf2.etat === 'continuer' &&
           !/n° 3/.test(Morceaux.get('ent-riff-la-3').titre));
   const v02 = Morceaux.get('ent-v-0202');
-  verifie('dernier mail : 0 2 0 2 (nouveau), 2e doigt case VI, même chemin que 0 3 0 3', Entrainement.tous().some((e) => e.id === 'v-0202' && e.etat === 'nouveau') &&
+  verifie('0 2 0 2 (à continuer), 2e doigt case VI, même chemin que 0 3 0 3', Entrainement.tous().some((e) => e.id === 'v-0202' && e.etat === 'continuer') &&
           v02 && v02.notes.slice(0, 4).map((n) => n.frette).join() === '0,6,0,6' && v02.notes.filter((n) => n.frette).every((n) => n.doigt === 2));
-  verifie('travail du jour = le dernier mail ; les semaines précédentes en révision facultative', Entrainement.tous().length === 16 &&
+  const nv = Morceaux.get('ent-notes-v'), ex = Entrainement.tous().find((e) => e.id === 'notes-v');
+  verifie('dernier mail : les notes en Ve position (nouveau), Do Ré Mi Fa Sol Fa Mi Ré Do, 4, 3, 2 puis 1 fois', ex && ex.etat === 'nouveau' && ex.variantes.length === 4 && ex.quiz.length === 5 &&
+          nv.notes.slice(0, 9).map(nom).join(' ') === 'do do do do re re re re mi' && nv.notes.length === 90 &&
+          nv.notes.slice(-9).map(nom).join(' ') === 'do re mi fa sol fa mi re do' && Tablature.duree_totale(nv) === 96 &&
+          nv.notes.every((n) => n.frette >= 5 && n.frette <= 8 && n.doigt === n.frette - 4) && [36, 64, 84].every((t) => nv.notes.some((n) => n.temps === t && nom(n) === 'do')));
+  verifie('travail du jour = le dernier mail ; les semaines précédentes en révision facultative', Entrainement.tous().length === 17 &&
           Entrainement.facultatifs().map((e) => e.id).join() === 'sd-pouce-bute-1,sd-main-droite,noms-cordes' &&
           Entrainement.facultatifs().every((e) => e.etat === 'semaine') && Entrainement.tous().some((e) => e.id === 'riff-la-2') &&
           Entrainement.facultatifs()[0].variantes.join() === '♩ = 40,♩ = 45,♩ = 50,♩ = 55,♩ = 60');

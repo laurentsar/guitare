@@ -121,6 +121,14 @@
         { titre: 'Couplet', motif: 'arpege', tours: 2, grille: ['Am', 'C', 'D7', 'F'] },
         { titre: 'Refrain', motif: 'balade', tours: 2, grille: ['Dm|G', 'Am', 'Dm|G', 'F'] }
       ] },
+    { id: 'ch-do-le-do', titre: 'Do, le do, il a bon dos (La Mélodie du bonheur)', artiste: 'Richard Rodgers et Oscar Hammerstein II', annee: 1959,
+      capo: 0, tempo: 100, groupe: 'classique',
+      note: 'En Do majeur, sans capo, d’après la partition du recueil (qui reprend la grille deux fois ; ici une fois), puis la fin : la gamme qui monte (Fa – Sol 7, Do). Fa est barré.',
+      sections: [
+        { titre: '1re moitié', motif: 'plaque', grille: ['C', 'C', 'G7', 'G7', 'C', 'C', 'G7', 'G7'] },
+        { titre: '2e moitié', motif: 'balade', grille: ['C', 'F', 'D7', 'G', 'E7', 'Am', 'F|G7', 'C'] },
+        { titre: 'Fin', motif: 'plaque', grille: ['F|G7', 'C'] }
+      ] },
 
     // ------------------------------------------------------ Hits récents
     { id: 'ch-papaoutai', titre: 'Papaoutai', artiste: 'Stromae', annee: 2013,

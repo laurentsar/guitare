@@ -212,18 +212,28 @@ select, input[type=text] {
 /* Trois mètres de recul : on grossit tout, on épaissit les repères de focus,
  * et la barre de navigation passe à gauche — le bas de l'écran d'un
  * téléviseur est souvent mangé par le surbalayage. */
-html.tv body { font-size: 22px; padding-bottom: 0; padding-left: 190px; }
-html.tv .entete { padding: 18px 28px; }
-html.tv h1 { font-size: 28px; }
-html.tv .ecran { max-width: 1400px; padding: 24px 32px; }
-html.tv .compteur b { font-size: 26px; }
+html.tv { scroll-padding: 20px 0 28px; }
+html.tv body { font-size: 20px; padding-bottom: 0; padding-left: 76px; }
+html.tv.en-pupitre body { padding-left: 0; }
+/* L'en-tête défile avec la page : fixe, il prenait un cinquième de l'écran. */
+html.tv .entete { position: static; padding: 10px 28px; }
+html.tv h1 { font-size: 22px; }
+html.tv .ecran { max-width: none; padding: 16px 28px 28px; }
+html.tv .compteur b { font-size: 22px; }
+/* Menu à gauche, comme Lecteur IPTV : des icônes, déplié quand on y entre.
+ * Le texte des boutons est simplement rogné tant que la barre est étroite. */
 html.tv .onglets {
-  top: 0; right: auto; width: 190px; flex-direction: column; justify-content: center;
-  border-top: none; border-right: 1px solid var(--trait); padding: 0;
+  top: 0; right: auto; width: 68px; flex-direction: column; justify-content: center; gap: 2px;
+  border-top: none; border-right: 1px solid var(--trait); padding: 0 6px; overflow: hidden;
 }
-html.tv .onglets button { flex: 0 0 auto; flex-direction: row; gap: 12px; font-size: 17px; padding: 14px 18px; justify-content: flex-start; }
-html.tv .onglets button span { font-size: 24px; }
+html.tv .onglets:focus-within { width: 210px; box-shadow: 12px 0 40px rgba(0, 0, 0, .6); }
+html.tv .onglets button {
+  flex: 0 0 48px; flex-direction: row; gap: 16px; font-size: 17px; padding: 0 14px;
+  justify-content: flex-start; white-space: nowrap; overflow: hidden; border-radius: 10px;
+}
+html.tv .onglets button span { font-size: 24px; width: 28px; flex: none; text-align: center; }
 html.tv .onglets button.actif { background: var(--fond-3); }
+html.tv .onglets button:focus { color: #fff; outline-offset: -4px !important; }
 html.tv .grille-raccourcis { grid-template-columns: repeat(4, 1fr); }
 html.tv .grille-accords { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
 html.tv .grand-diagramme { max-width: 460px; }
@@ -231,7 +241,8 @@ html.tv .metro-tempo { font-size: 92px; }
 html.tv .metro-points i { width: 34px; height: 34px; }
 html.tv .tab { min-width: 0; }
 html.tv .cordes-etat button { width: 70px; height: 70px; font-size: 17px; }
-html.tv :focus-visible { outline: 4px solid var(--accent) !important; outline-offset: 3px; }
+/* :focus et non :focus-visible : le focus posé par l'appli doit se voir aussi. */
+html.tv :focus { outline: 4px solid var(--accent) !important; outline-offset: 3px; }
 
 @media (max-width: 380px) {
   .onglets button { font-size: 9px; }

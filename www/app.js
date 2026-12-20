@@ -24,7 +24,26 @@
    * geste retour du navigateur). `aller(nom, { retour: true })` revient sans
    * empiler. */
   var pile = [];
+  /* Télé : chaque écran reçoit le focus à l'ouverture (sans lui, les flèches
+   * ne font rien), et le retrouve au même endroit quand on y revient. */
+  var rangFocus = {};
+  function focusables(nom) { return Array.prototype.slice.call($('ecran-' + nom).querySelectorAll('button, summary, select, input, a[href], [tabindex]')); }
+  function focusTele(nom, revenir) {
+    if (!Tv.actif() || !window.DpadNav) return;
+    setTimeout(function () {
+      var ae = document.activeElement;
+      if (nom !== ecranCourant || document.querySelector('.plein-ecran')) return;
+      // L'écran a déjà placé son propre focus : on n'y touche pas.
+      if (ae && ae !== document.body && $('ecran-' + nom).contains(ae)) return;
+      var c = revenir && rangFocus[nom] >= 0 ? focusables(nom)[rangFocus[nom]] : null;
+      if (!c || !DpadNav.estNavigable(c)) c = DpadNav.premierContenu();
+      if (!c) return;
+      DpadNav.focusSansClavier(c);
+      if (revenir && c.scrollIntoView) c.scrollIntoView({ block: 'nearest' });
+    }, 0);
+  }
   function aller(nom, opts) {
+    if ($('ecran-' + ecranCourant)) rangFocus[ecranCourant] = focusables(ecranCourant).indexOf(document.activeElement);
     if (!(opts && opts.retour) && nom !== ecranCourant) {
       // Revenir à l'écran d'où l'on vient (« ‹ Quitter » du pupitre…) est un
       // retour : on dépile, sinon le bouton retour y ramènerait en boucle.
@@ -66,6 +85,7 @@
     if (nom === 'reglages') rendreReglages();
     if (nom === 'gammes') rendreGammes();
     majStats();
+    focusTele(nom, !!(opts && opts.retour));
   }
 
   document.addEventListener('click', function (e) {
@@ -84,6 +104,9 @@
    * précédent, sinon à l'accueil. Renvoie false à l'accueil, où il n'y a
    * plus rien à défaire (l'appelant décide alors de quitter). */
   function retour() {
+    // Liste de choix ouverte à la télécommande (dpad-nav.js) : la fermer d'abord.
+    var choix = $('dpadListe');
+    if (choix) { choix.click(); return true; }
     var pe = document.querySelector('.partition.plein-ecran [aria-label="Quitter le plein écran"]');
     if (pe) { pe.click(); return true; }
     if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (e) {} return true; }
@@ -3272,6 +3295,7 @@
     pointsMetro(4);
     majStats();
     rendreAccueil();
+    focusTele('accueil');
 
     $('raccourciEditeur').onclick = function () { ouvrirEditeur(null); };
     // Au casque : raccourci vers les morceaux, où se trouve la partition

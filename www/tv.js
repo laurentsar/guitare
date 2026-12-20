@@ -18,8 +18,13 @@
     if (/OculusBrowser|Quest|Pico|Wolvic/i.test(ua)) return false;
     // Le marqueur fiable est la fonctionnalité leanback annoncée par Android
     // TV dans l'UA ; « SmartTV » couvre les boîtiers tiers.
-    if (/Android.*(TV|BRAVIA|AFT)|SmartTV|GoogleTV|CrKey/i.test(ua)) return true;
+    if (/Android.*(TV|BRAVIA|AFT|Freebox)|SmartTV|GoogleTV|CrKey/i.test(ua)) return true;
     if (/[?&]tv=1/.test(location.search)) return true;
+    // APK sur un appareil sans écran tactile : une télé ou un boîtier. Beaucoup
+    // n'ont pas « TV » dans leur nom (Freebox Player POP) et gardaient la
+    // présentation du téléphone.
+    var cap = global.Capacitor;
+    if (cap && cap.isNativePlatform && cap.isNativePlatform() && navigator.maxTouchPoints === 0) return true;
     // Un écran large SANS pointeur fin : c'est une télé, pas une tablette.
     if (global.matchMedia && global.matchMedia('(pointer: none), (pointer: coarse)').matches &&
         global.innerWidth >= 1200 && !('ontouchstart' in global)) return true;
